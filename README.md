@@ -163,3 +163,6 @@ node tests/test_dxl_js.mjs
 | `docs/` | GitHub Pages 用のブラウザ UI |
 | `examples/` | デモ |
 | `tests/` | 単体テスト |
+
+## ライセンス
+本プロンプトはMITライセンスの元で公開されています。詳細はLICENSE.txtを参照してください。
