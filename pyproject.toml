@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "dxl-ke"
 version = "0.3.0"
 description = "RLWE key exchange from Ding, Xie, Lin (IACR ePrint 2012/688) at n = 1024"
-readme = "src/dxl_ke/README.txt"
+readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "encrypted_msg_app"}]
