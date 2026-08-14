@@ -1,0 +1,22 @@
+Metadata-Version: 2.4
+Name: dxl-ke
+Version: 0.2.0
+Summary: 256-bit RLWE key exchange from Ding, Xie, Lin (IACR ePrint 2012/688)
+Author: encrypted_msg_app
+License: MIT
+Project-URL: Paper, https://eprint.iacr.org/2012/688.pdf
+Keywords: rlwe,lwe,key-exchange,lattice,post-quantum
+Requires-Python: >=3.10
+Description-Content-Type: text/plain
+Requires-Dist: cryptography>=42
+Provides-Extra: dev
+
+Ding-Xie-Lin RLWE key exchange (IACR ePrint 2012/688)
+
+Implements the ring-LWE two-party protocol of Section 4 with the robust
+extractor of Section 2.1. Default parameters follow the paper's 256-bit
+selection n = λ = 256, q ≈ λ^4 (nearest prime q ≡ 1 (mod 2n)), β = λ.
+
+The paper proves security only against passive adversaries. This library is
+an academic implementation of that protocol; it is not authenticated and is
+not a drop-in replacement for modern KEMs such as ML-KEM.

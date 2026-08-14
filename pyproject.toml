@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dxl-ke"
+version = "0.3.0"
+description = "RLWE key exchange from Ding, Xie, Lin (IACR ePrint 2012/688) at n = 1024"
+readme = "src/dxl_ke/README.txt"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "encrypted_msg_app"}]
+keywords = ["rlwe", "lwe", "key-exchange", "lattice", "post-quantum"]
+dependencies = [
+    "cryptography>=42",
+]
+
+[project.urls]
+Paper = "https://eprint.iacr.org/2012/688.pdf"
+
+[project.optional-dependencies]
+dev = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dxl_ke = ["README.txt"]

@@ -1,0 +1,176 @@
+:root {
+  --bg: #12151c;
+  --panel: #1b2130;
+  --line: #2c3548;
+  --text: #e8edf7;
+  --muted: #9aa6bd;
+  --accent: #7cb4ff;
+  --ok: #7dcea0;
+  --err: #f5a9a9;
+  --warn: #e7c27a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+h1 {
+  font-size: 1.45rem;
+  font-weight: 650;
+  margin: 0 0 0.4rem;
+}
+
+.lede,
+.note,
+.status,
+label,
+.meta {
+  color: var(--muted);
+}
+
+.lede {
+  margin: 0 0 1.25rem;
+}
+
+.banner {
+  border: 1px solid var(--line);
+  background: #161c28;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.92rem;
+}
+
+.banner strong {
+  color: var(--warn);
+}
+
+.banner.warn {
+  border-color: #5a4a2a;
+  background: #1f1a12;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 1rem 1rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.panel h2 {
+  font-size: 1.02rem;
+  margin: 0 0 0.75rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #243049;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #2b5c9e;
+  border-color: #3a72c2;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+textarea {
+  width: 100%;
+  min-height: 7.5rem;
+  resize: vertical;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #10141c;
+  color: var(--text);
+  padding: 0.6rem 0.7rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+
+textarea.short {
+  min-height: 4.5rem;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  margin: 0.55rem 0 0.3rem;
+}
+
+.status {
+  min-height: 1.4rem;
+  margin: 0.4rem 0 1rem;
+}
+
+.status[data-kind="ok"] {
+  color: var(--ok);
+}
+
+.status[data-kind="err"] {
+  color: var(--err);
+}
+
+.meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.88rem;
+  margin-bottom: 0.5rem;
+}
+
+.busy {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 16, 0.55);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+
+.busy[hidden],
+.panel[hidden] {
+  display: none;
+}
+
+.steps {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+footer {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 1.5rem;
+}

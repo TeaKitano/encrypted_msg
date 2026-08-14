@@ -1,0 +1,5 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "Marks docs/ JS as ES modules for local Node tests. Not used by GitHub Pages."
+}

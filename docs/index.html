@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>DXL ローカル鍵交換</title>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <main>
+      <h1>DXL ローカル鍵交換</h1>
+      <p class="lede">
+        GitHub Pages はページの配布だけです。鍵生成・共有鍵の計算・暗号化は、開いているブラウザのメモリだけで行います。
+      </p>
+      <div class="banner">
+        <strong>送信しないもの:</strong>
+        秘密鍵、共有鍵、平文。このページは外部 API を呼びません。
+        相手へ渡すのは公開鍵 base64 と暗号文 hex だけです（別の通信手段で運んでください）。
+        配布された JavaScript を信頼できる場合に限って使ってください。
+      </div>
+      <div class="banner warn">
+        <strong>この版で守れる範囲:</strong>
+        通信内容を記録するだけの受動的な盗聴者に対する秘匿性です。
+        公開鍵の差し替えができる能動的な攻撃者（中間者）は防げません。相手の本人確認は行っていません。
+        より確実に使うには、このページ一式をダウンロードしてオフラインで開いてください。
+      </div>
+      <ol class="steps">
+        <li>一方が「開始側」、他方が「応答側」になります。</li>
+        <li>開始側の公開鍵を応答側へ渡し、応答側の公開鍵を開始側へ返します。</li>
+        <li>共有鍵が揃ったら、平文を暗号化して暗号文だけを送ります。</li>
+      </ol>
+      <p class="status" id="status"></p>
+      <p class="meta">
+        <span>役割: <span id="role-label">—</span></span>
+        <span id="ready-label">未確立</span>
+      </p>
+
+      <section class="panel" id="panel-choose">
+        <h2>1. この端末の役割</h2>
+        <div class="row">
+          <button class="primary" id="btn-initiator" type="button">開始側として鍵を生成</button>
+        </div>
+        <label for="initiator-public">または、開始側から受け取った公開鍵 base64</label>
+        <textarea id="initiator-public" class="short" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="btn-responder" type="button">応答側として取り込む</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-keys" hidden>
+        <h2>2. この端末の公開鍵</h2>
+        <p class="note">この値に秘密鍵は含まれません。コピーして相手へ渡してください。</p>
+        <textarea id="my-public" spellcheck="false" readonly></textarea>
+        <div class="row">
+          <button id="copy-my-public" type="button">公開鍵をコピー</button>
+          <button id="btn-close" type="button">セッションを破棄</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-accept" hidden>
+        <h2>3. 応答側の公開鍵を取り込む</h2>
+        <label for="peer-public">応答側から返ってきた公開鍵 base64</label>
+        <textarea id="peer-public" spellcheck="false"></textarea>
+        <div class="row">
+          <button class="primary" id="btn-accept" type="button">共有鍵を確立</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-crypto" hidden>
+        <h2>4. 共有鍵で暗号化 / 復号</h2>
+        <label for="plaintext">平文（この欄はサーバへ送られません）</label>
+        <textarea
+          id="plaintext"
+          class="short"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+        ></textarea>
+        <div class="row">
+          <button class="primary" id="btn-encrypt" type="button">暗号化</button>
+        </div>
+        <label for="ciphertext">暗号文 hex（送信用）</label>
+        <textarea id="ciphertext" class="short" spellcheck="false" readonly></textarea>
+        <div class="row">
+          <button id="copy-ciphertext" type="button">暗号文をコピー</button>
+        </div>
+        <label for="ciphertext-in">受け取った暗号文 hex</label>
+        <textarea id="ciphertext-in" class="short" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="btn-decrypt" type="button">復号</button>
+        </div>
+        <label for="decrypted">復号結果</label>
+        <textarea
+          id="decrypted"
+          class="short"
+          spellcheck="false"
+          autocomplete="off"
+          readonly
+        ></textarea>
+      </section>
+
+      <footer>
+        Ding–Xie–Lin RLWE（ePrint 2012/688）DXL-1024（n = 1024, q = 2101249, σ = 8、primal uSVP 推定で古典
+        約 184 ビット）、HKDF-SHA256 で鍵導出、AES-256-GCM。受動的安全性のみ。認証付き通信ではありません。
+      </footer>
+    </main>
+    <div class="busy" id="busy" hidden>
+      <p id="busy-text">計算中…</p>
+    </div>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
